@@ -36,6 +36,10 @@ public:
 
     bool revealCell(int row, int col);
     bool flagCell(int row, int col);
+
+    // Undo support
+    vector<vector<char>> getDisplayBoard();
+    void restoreDisplayBoard(vector<vector<char>> previousBoard);
 };
 
 #endif

@@ -213,3 +213,15 @@ bool Board::flagCell(int row, int col)
 
     return false;
 }
+
+// Return a copy of the displayed board
+vector<vector<char>> Board::getDisplayBoard()
+{
+    return displayBoard;
+}
+
+// Restore an earlier displayed board
+void Board::restoreDisplayBoard(vector<vector<char>> previousBoard)
+{
+    displayBoard = previousBoard;
+}
