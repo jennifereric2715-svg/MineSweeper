@@ -33,6 +33,9 @@ public:
     char getDisplayValue(int row, int col);
 
     bool isValidCell(int row, int col);
+
+    bool revealCell(int row, int col);
+    bool flagCell(int row, int col);
 };
 
 #endif

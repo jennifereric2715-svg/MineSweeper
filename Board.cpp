@@ -159,3 +159,57 @@ bool Board::isValidCell(int row, int col)
 
     return false;
 }
+
+// Reveal a cell
+bool Board::revealCell(int row, int col)
+{
+    if (!isValidCell(row, col))
+    {
+        return false;
+    }
+
+    if (displayBoard[row][col] != '#')
+    {
+        return false;
+    }
+
+    int value = hiddenBoard[row][col];
+
+    if (value == -1)
+    {
+        displayBoard[row][col] = '*';
+    }
+    else if (value == 0)
+    {
+        displayBoard[row][col] = '.';
+    }
+    else
+    {
+        displayBoard[row][col] = '0' + value;
+    }
+
+    return true;
+}
+
+// Place or remove a flag
+bool Board::flagCell(int row, int col)
+{
+    if (!isValidCell(row, col))
+    {
+        return false;
+    }
+
+    if (displayBoard[row][col] == '#')
+    {
+        displayBoard[row][col] = 'F';
+        return true;
+    }
+
+    if (displayBoard[row][col] == 'F')
+    {
+        displayBoard[row][col] = '#';
+        return true;
+    }
+
+    return false;
+}
