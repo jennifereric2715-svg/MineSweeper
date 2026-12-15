@@ -1,36 +1,76 @@
 
 #include <iostream>
+#include <cstdlib>
 #include "Board.h"
+#include "Cascade.h"
 
 using namespace std;
 
 int main()
 {
-    Board board;
+    Board bfsBoard;
+    Board dfsBoard;
 
-    cout << "INITIAL BOARD:";
-    board.printBoard();
+    // Test BFS
+    cout << "BFS CASCADE TEST\n";
 
-    cout << "\nTesting reveal at row 1, column 1:\n";
+    int bfsRow = -1;
+    int bfsCol = -1;
 
-    board.revealCell(0, 0);
-    board.printBoard();
-
-    cout << "\nTesting flag at row 2, column 2:\n";
-
-    board.flagCell(1, 1);
-    board.printBoard();
-
-    cout << "\nTesting flag removal:\n";
-
-    board.flagCell(1, 1);
-    board.printBoard();
-
-    cout << "\nTesting invalid position:\n";
-
-    if (board.revealCell(15, 15) == false)
+    for (int i = 0; i < bfsBoard.getRows(); i++)
     {
-        cout << "Invalid position correctly rejected.\n";
+        for (int j = 0; j < bfsBoard.getCols(); j++)
+        {
+            if (bfsBoard.getHiddenValue(i, j) == 0)
+            {
+                bfsRow = i;
+                bfsCol = j;
+                break;
+            }
+        }
+
+        if (bfsRow != -1)
+        {
+            break;
+        }
+    }
+
+    if (bfsRow != -1)
+    {
+        revealBFS(bfsBoard, bfsRow, bfsCol);
+        bfsBoard.printBoard();
+        cout << "\nBFS test completed.\n";
+    }
+
+    // Test DFS
+    cout << "\nDFS CASCADE TEST\n";
+
+    int dfsRow = -1;
+    int dfsCol = -1;
+
+    for (int i = 0; i < dfsBoard.getRows(); i++)
+    {
+        for (int j = 0; j < dfsBoard.getCols(); j++)
+        {
+            if (dfsBoard.getHiddenValue(i, j) == 0)
+            {
+                dfsRow = i;
+                dfsCol = j;
+                break;
+            }
+        }
+
+        if (dfsRow != -1)
+        {
+            break;
+        }
+    }
+
+    if (dfsRow != -1)
+    {
+        revealDFS(dfsBoard, dfsRow, dfsCol);
+        dfsBoard.printBoard();
+        cout << "\nDFS test completed.\n";
     }
 
     return 0;
