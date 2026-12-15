@@ -4,7 +4,7 @@
 
 #include "Board.h"
 
-void revealBFS(Board& board, int row, int col);
-void revealDFS(Board& board, int row, int col);
+int revealBFS(Board& board, int row, int col);
+int revealDFS(Board& board, int row, int col);
 
 #endif

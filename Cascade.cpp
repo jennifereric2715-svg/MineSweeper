@@ -1,33 +1,35 @@
 
 #include "Cascade.h"
-#include <iostream>
 #include <queue>
 #include <stack>
+#include <utility>
 using namespace std;
 
 // BFS using Queue
-void revealBFS(Board& board, int row, int col)
+int revealBFS(Board& board, int row, int col)
 {
     if (!board.isValidCell(row, col))
     {
-        return;
+        return 0;
     }
 
     if (board.getDisplayValue(row, col) != '#')
     {
-        return;
+        return 0;
     }
 
     if (board.getHiddenValue(row, col) == -1)
     {
         board.revealCell(row, col);
-        return;
+        return 0;
     }
 
     queue<pair<int, int>> q;
 
     board.revealCell(row, col);
     q.push(make_pair(row, col));
+
+    int maxSize = 1;
 
     while (!q.empty())
     {
@@ -59,6 +61,11 @@ void revealBFS(Board& board, int row, int col)
                             if (board.getHiddenValue(newRow, newCol) == 0)
                             {
                                 q.push(make_pair(newRow, newCol));
+
+                                if ((int)q.size() > maxSize)
+                                {
+                                    maxSize = (int)q.size();
+                                }
                             }
                         }
                     }
@@ -66,31 +73,35 @@ void revealBFS(Board& board, int row, int col)
             }
         }
     }
+
+    return maxSize;
 }
 
 // DFS using Stack
-void revealDFS(Board& board, int row, int col)
+int revealDFS(Board& board, int row, int col)
 {
     if (!board.isValidCell(row, col))
     {
-        return;
+        return 0;
     }
 
     if (board.getDisplayValue(row, col) != '#')
     {
-        return;
+        return 0;
     }
 
     if (board.getHiddenValue(row, col) == -1)
     {
         board.revealCell(row, col);
-        return;
+        return 0;
     }
 
     stack<pair<int, int>> s;
 
     board.revealCell(row, col);
     s.push(make_pair(row, col));
+
+    int maxSize = 1;
 
     while (!s.empty())
     {
@@ -122,6 +133,11 @@ void revealDFS(Board& board, int row, int col)
                             if (board.getHiddenValue(newRow, newCol) == 0)
                             {
                                 s.push(make_pair(newRow, newCol));
+
+                                if ((int)s.size() > maxSize)
+                                {
+                                    maxSize = (int)s.size();
+                                }
                             }
                         }
                     }
@@ -129,4 +145,6 @@ void revealDFS(Board& board, int row, int col)
             }
         }
     }
+
+    return maxSize;
 }
